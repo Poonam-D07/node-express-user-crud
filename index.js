@@ -1,11 +1,14 @@
+
+require('dotenv').config();
+
 const express = require('express');
 const sequelize = require('./config/db');              // File 1
 const userRoutes = require('./routes/user.routes');    // File 4
 const logger = require('./middleweres/logger.middleware');
 const { notFound, errorHandler } = require('./middleweres/errorHandler.middleware')
-
 const app = express();
-const PORT = 3000;
+// const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 app.use(express.json());           // JSON body padhne ke liye
 app.use(logger);

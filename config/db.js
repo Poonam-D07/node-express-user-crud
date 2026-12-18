@@ -2,7 +2,7 @@ const { Sequelize } = require('sequelize');
 
 const sequelize = new Sequelize({
   dialect: 'sqlite',
-  storage: './database.sqlite',
+  storage: process.env.DB_STORAGE  || './database.sqlite',
 });
 
 // check karne ke liye ki connection bana ya nahi
